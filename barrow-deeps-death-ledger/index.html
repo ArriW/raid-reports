@@ -342,6 +342,11 @@ a { color: var(--accent); }
 .pn-legend i { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin-right: 4px; border-radius: 50%; }
 @media (max-width: 820px) { .pn-stage { grid-template-columns: minmax(0, 1fr); } .pn-cap { min-height: 176px; } }
 /* punch:end */
+.jump { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 15px; }
+.jump span { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-right: 4px; }
+.jump a { font-family: var(--display); color: var(--accent); text-decoration: none; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; background: rgba(255,255,255,.18); }
+.jump a:hover, .jump a:focus-visible { border-color: var(--accent); }
+section[id] { scroll-margin-top: 12px; }
 /* chat log */
 .log { background: var(--night); border: 1px solid var(--gilt); outline: 1px solid var(--night); color: var(--cream); }
 .entry { border-top: 1px solid rgba(184,154,94,0.22); }
@@ -362,6 +367,7 @@ footer .legal { font-size: 12px; line-height: 1.4; }
 .fzn a.fzn-home{color:#f1c14e;margin-right:8px}
 .fzn a[aria-current]{color:#150b0c;background:#b89a5e}
 @media print{.fzn{display:none}}</style><nav class="fzn" aria-label="Friend Zone pages"><a class="fzn-home" href="../">&lt;Friend Zone&gt;</a><a aria-current="page" href="../barrow-deeps-death-ledger/">Death ledger</a><a href="../raid-decks/">Raid decks</a><a href="../loot-charter/">Loot charter</a></nav><!-- fznav:end -->
+
 
 
 
@@ -391,6 +397,10 @@ footer .legal { font-size: 12px; line-height: 1.4; }
     <div class="tile"><b class="num">1,091</b><span>totems dropped by three shamans</span></div>
     <div class="tile"><b class="num">30,068</b><span>fall damage, all of it voluntary</span></div>
   </div>
+  <nav class="jump" aria-label="On this page">
+    <span>On this page</span>
+    <a href="#sonya-acts">Sonya Darkhallow</a><a href="#replay">The Sonya replay</a><a href="#awards">Awards</a><a href="#tanks">The two tanks</a><a href="#punch">Amethrax's punches</a><a href="#snowballs">Snowballs</a><a href="#snowreel">The snowball reel</a><a href="#torment">Who hit who</a><a href="#logs">The logs</a>
+  </nav>
 </section>
 
 <section>
@@ -526,11 +536,11 @@ footer .legal { font-size: 12px; line-height: 1.4; }
 
 <section>
   <div class="sechead"><h2 data-spell="Heartbreak">What killed you</h2>
-    <p class="muted">The last thing to hit each of you before you died. Sonya Darkhallow has three entries of her own that add up to 45, and a Deathvenom Crawler that charges for 2,500 has climbed to second place.</p></div>
+    <p class="muted">The last thing to hit each of you before you died. Sonya Darkhallow has three entries of her own that add up to 45, and a Deathvenom Crawler that charges for 2,500 has climbed to second place. Two of the entries have a replay of their own further down: <a href="#punch">Crystal Breaker</a> and <a href="#snowreel">Snowlder Toss</a>.</p></div>
   <div class="bars" id="causes"></div>
 </section>
 
-<section>
+<section id="awards">
   <div class="sechead"><h2>Awards</h2>
     <p class="muted">One for everybody. They are all real numbers.</p></div>
   <div class="awards">
@@ -538,13 +548,13 @@ footer .legal { font-size: 12px; line-height: 1.4; }
     <div class="award">
       <div class="fig"><b class="num">40</b><span>deaths, tied for the most in the raid</span></div>
       <div class="txt"><h3>The Frequent Dier</h3><div class="name" data-who="Ith Hass">Ith Hass · Restoration Shaman, healer</div>
-        <p>First on the floor in 9 of the 45 pulls, and still 5.36 million healing and a raid-high 111 dispels. On December 17 Ith Hass died <strong>three times in 64 seconds</strong>: to a Water Totem, to the same Water Totem 15 seconds later, and then, fresh off a battle rez with 1,339 health, to a Demonic Rune that costs 1,446.</p></div>
+        <p>First on the floor in 9 of the 45 pulls, and still 5.36 million healing and a raid-high 111 dispels. On December 12 Chillhowl landed four Snowlder Tosses on Ith Hass and three of them were fatal. On December 17 Ith Hass died <strong>three times in 64 seconds</strong>: to a Water Totem, to the same Water Totem 15 seconds later, and then, fresh off a battle rez with 1,339 health, to a Demonic Rune that costs 1,446.</p></div>
     </div>
 
     <div class="award">
       <div class="fig"><b class="num">4.41M</b><span>damage taken, so the rest of you didn't have to</span></div>
       <div class="txt"><h3>The Human Shield</h3><div class="name" data-who="Versatile Boyfriend">Versatile Boyfriend · Feral Druid, bear tank</div>
-        <p>The bear stood in front of everything in the Barrow Deeps for four nights, and everything accepted the invitation. Got back up 23 times, a raid record for resurrections received, and walked straight back to the front each time. One interrupt in four nights, which we assume was on purpose. Threw three snowballs at the rogue in 2.2 seconds, half a minute before Amethrax was pulled. Kept a spotless no-fall-damage record for three nights and gave it up on the fourth for 1,506.</p></div>
+        <p>The bear stood in front of everything in the Barrow Deeps for four nights, and everything accepted the invitation. Got back up 23 times, a raid record for resurrections received, and walked straight back to the front each time. One interrupt in four nights, which we assume was on purpose. Threw three snowballs at the rogue in 2.2 seconds, half a minute before Amethrax was pulled, and three nights later left that same room by air: 79 yards off one Crystal Breaker, the longest flight in the log. Kept a spotless no-fall-damage record for three nights and gave it up on the fourth for 1,506.</p></div>
     </div>
 
     <div class="award">
@@ -556,13 +566,13 @@ footer .legal { font-size: 12px; line-height: 1.4; }
     <div class="award">
       <div class="fig"><b class="num">4.08M</b><span>healing, at 7% overheal</span></div>
       <div class="txt"><h3>The Reason Anything Died</h3><div class="name" data-who="Night Càp">Night Càp · Holy Paladin, healer</div>
-        <p>Took the single biggest hit of the raid, an 8,886 Crystal Breaker, and owns three of the six biggest. Cast Divine Intervention four times, which is dying on purpose so someone else can live. Ate ten corpses with Cannibalize. Total damage dealt in three nights: <strong>13,577</strong>. Show Them did that about every 26 seconds of a boss fight.</p></div>
+        <p>Took the single biggest hit of the raid, an 8,886 Crystal Breaker, and owns three of the six biggest. Amethrax's punch landed on Night Càp three times and was fatal every time. Cast Divine Intervention four times, which is dying on purpose so someone else can live. Ate ten corpses with Cannibalize. Total damage dealt in three nights: <strong>13,577</strong>. Show Them did that about every 26 seconds of a boss fight.</p></div>
     </div>
 
     <div class="award">
-      <div class="fig"><b class="num">8,949</b><span>fall damage, in six landings</span></div>
-      <div class="txt"><h3>Gravity's Favourite</h3><div class="name" data-who="Crunchzug Supreme">Crunchzug Supreme · Protection Warrior, tank, keeper of the logs</div>
-        <p>The heaviest faller in the raid. The worst landing is still 2,796, and the one on December 29 missed that record by ten. Hearthstoned four and a half minutes after the fourth Chillhowl wipe. On December 17 drank something that made the character bigger, pressed Recklessness on Khalith and was dead 82 seconds later. Opened the last two Sonya attempts of December 26 with a bow. Those were the two shortest.</p></div>
+      <div class="fig"><b class="num">468</b><span>yards flown off Amethrax's fist, in 19 punches</span></div>
+      <div class="txt"><h3>Frequent Flier</h3><div class="name" data-who="Crunchzug Supreme">Crunchzug Supreme · Protection Warrior, tank, keeper of the logs</div>
+        <p>Crystal Breaker found Crunchzug 19 times, more than anyone, and on December 29 it was nine of the ten punches, the first three in a row. Gravity handles the rest: the heaviest faller in the raid, with 8,949 fall damage in six landings. Hearthstoned four and a half minutes after the fourth Chillhowl wipe. On December 17 drank something that made the character bigger, pressed Recklessness on Khalith and was dead 82 seconds later. Opened the last two Sonya attempts of December 26 with a bow. Those were the two shortest.</p></div>
     </div>
 
     <div class="award">
@@ -643,6 +653,9 @@ footer .legal { font-size: 12px; line-height: 1.4; }
     <tbody>
       <tr><td>Taunts cast in four nights (Taunt and Growl)</td><td>218</td><td>217</td></tr>
       <tr><td>Taunts cast on December 29</td><td>67</td><td>67</td></tr>
+      <tr><td>Crystal Breakers caught</td><td class="win">19</td><td>13</td></tr>
+      <tr><td>Yards flown off Amethrax's fist</td><td class="win">468</td><td>270</td></tr>
+      <tr><td>Longest single flight</td><td>61 yards</td><td class="win">79 yards</td></tr>
       <tr><td>Fall damage</td><td class="win">8,949</td><td>1,506</td></tr>
       <tr><td>Hits on mind-controlled friends</td><td class="win">1, a Thunder Clap</td><td>0</td></tr>
       <tr><td>Snowballs thrown at the rogue</td><td>0</td><td class="win">3</td></tr>
@@ -704,6 +717,7 @@ footer .legal { font-size: 12px; line-height: 1.4; }
   <p><strong>The campaign.</strong> Allina Hime hit Show Them six times over 81 minutes on December 26. The log has no return fire. Add the bear's three and the rogue has taken nine of the 19.</p>
   <p><strong>The escalation.</strong> On December 17 Gorlanda Johnson hit Jell David with a snowball, then a rock 64 seconds later, then two more snowballs. Jell David took the first one out on Whet Boosee 19 seconds after it landed, and got round to Gorlanda nine days later.</p>
   <p><strong>Also on file.</strong> Ith Hass threw one at Night Càp, healer to healer. Night Càp has thrown a rock and a snowball, two weeks apart, both at Goose Towhe. Crunchzug Supreme threw none and was hit by none, which is what the person keeping the log would say.</p>
+  <p><strong>The boss.</strong> Chillhowl out-threw all of you put together: 39 Snowlder Tosses, 16 of them on target and nine of those fatal, every one on December 12. Both sides are in the reel below.</p>
   <p><strong>By night.</strong> One snowball and no kills on December 12. Six and five kills on the 17th. Twelve and seven kills on the 26th. On December 29 the log has no snowballs at all, and seven bosses died without a second real attempt. We are only reporting it.</p>
 </section>
 
@@ -738,7 +752,7 @@ footer .legal { font-size: 12px; line-height: 1.4; }
 </section>
 <!-- snowreel:end -->
 
-<section>
+<section id="torment">
   <div class="sechead"><h2 data-spell="Primal Attraction">Torment of the Sayaad: who hit who</h2>
     <p>Crimes against guildmates, part two, except the boss asks for it. Ravus and Darlissa each mind-control one of you, and the rest beat that friend to about half health to get them back. It happened 24 times in two kills.</p></div>
   <div class="pair">
@@ -802,7 +816,7 @@ footer .legal { font-size: 12px; line-height: 1.4; }
 </section>
 
 <!-- logs:start -->
-<section>
+<section id="logs">
   <div class="sechead"><h2>Check it yourself</h2>
     <p>Every number on this page comes from four combat logs, and here they are. Each download is one raid night as an ordinary combat log file. They hold only what was logged inside the Barrow Deeps, with no dungeon runs and nobody from outside the raid.</p></div>
   <ul class="logs">
