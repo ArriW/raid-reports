@@ -7,6 +7,7 @@ The guild's site: https://arriw.github.io/raid-reports/
 | Front page | `index.html` | Built from `tools/home.html` |
 | The Barrow Deeps death ledger | `barrow-deeps-death-ledger/` | Written here, from our combat logs |
 | Log viewer | `viewer/` | Built by `node tools/build_viewer.mjs` from the workspace's `logviewer/` and the zipped nights in `_logs/` |
+| Roster | `roster/` | Built on the owner's machine from the combat logs and the death ledger; only the guild's own raid nights are listed |
 | Raid decks | `raid-decks/` | Copied from the workspace's `raid-decks/` |
 | Loot charter | `loot-charter/` | Copied from the workspace's `guild/charter/` |
 

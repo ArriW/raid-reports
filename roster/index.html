@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friend Zone roster</title>
+<meta name="description" content="Everybody who has stood at a boss with Friend Zone, with the nights each of you was there.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Metamorphous&family=Marcellus&family=Marcellus+SC&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Same sheet as the front page: parchment on dark leather, a dark gold-lettered masthead. */
+:root { color-scheme: light; --leather: #2b1d16; --night: #150b0c; --paper: #efe0bd; --surface: #f6ecd0; --ink: #2a1a10; --muted: #5c4326; --rule: #c9ae78; --gilt: #b89a5e; --gold: #f1c14e; --cream: #ecdcc0; --accent: #1f5c7a; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--leather); color: var(--ink); font-family: "Alegreya", Georgia, serif; font-size: 18px; line-height: 1.5; }
+main { max-width: 1040px; margin: 0 auto; padding: 36px 16px 64px; display: flex; flex-direction: column; gap: 18px; }
+.mast { background: var(--night); border: 1px solid var(--gilt); border-radius: 6px; padding: 30px 32px 28px; color: var(--cream); }
+.mast .tag { font-family: "Marcellus SC", "Marcellus", Georgia, serif; letter-spacing: .1em; color: var(--gilt); font-size: 15px; }
+h1 { font-family: "Metamorphous", "Marcellus", Georgia, serif; font-weight: 400; font-size: clamp(38px, 8vw, 60px); line-height: 1.05; margin: 6px 0 12px; color: var(--gold); text-wrap: balance; }
+.mast p { margin: 0 0 8px; max-width: 62ch; font-size: 19px; line-height: 1.4; }
+.mast p:last-child { margin-bottom: 0; }
+.mast a { color: var(--gold); }
+.sheet { background: var(--paper); border: 2px solid var(--gilt); border-radius: 6px; padding: 24px 28px 28px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--cls, var(--gilt)); border-radius: 6px; padding: 12px 14px 14px; display: grid; grid-template-columns: 92px 1fr; gap: 4px 12px; align-items: start; }
+.card .pic { grid-row: span 3; width: 92px; height: 100px; background: var(--leather); border: 1px solid var(--gilt); border-radius: 6px; display: block; }
+.card h2 { font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: 22px; line-height: 1.15; margin: 2px 0 0; overflow-wrap: anywhere; }
+.card .what { font-size: 16px; line-height: 1.3; color: var(--muted); margin: 0; }
+.card .tag { font-family: "Marcellus SC", "Marcellus", Georgia, serif; font-size: 13px; letter-spacing: .08em; color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+.nights { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.nights li { font-family: "Marcellus", Georgia, serif; font-size: 13px; line-height: 1; padding: 4px 6px; border-radius: 3px; border: 1px solid var(--rule); color: #a08a63; white-space: nowrap; }
+.nights li.in { background: var(--leather); border-color: var(--leather); color: var(--cream); }
+.card .count, .card .note { grid-column: 1 / -1; margin: 0; font-size: 16px; line-height: 1.35; }
+.card .count { margin-top: 6px; }
+.card .note { color: var(--muted); }
+.key { margin: 18px 0 0; font-size: 16px; color: var(--muted); max-width: 80ch; }
+.key b { display: inline-block; font: 13px/1 "Marcellus", Georgia, serif; padding: 4px 6px; border-radius: 3px; background: var(--leather); color: var(--cream); font-weight: 400; }
+footer { color: #b9a587; font-size: 14px; line-height: 1.45; padding: 4px 6px; }
+footer p { margin: 0; max-width: 80ch; }
+@media (max-width: 620px) { .sheet, .mast { padding-left: 16px; padding-right: 16px; } .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<!-- fznav:start --><style>.fzn{all:initial;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;padding:7px 14px;background:#150b0c;border-bottom:1px solid #b89a5e;font:15px/1.3 "Marcellus",Georgia,"Times New Roman",serif;position:relative;z-index:50;flex:0 0 100%;box-sizing:border-box}
+.fzn a{color:#ecdcc0;text-decoration:none;padding:5px 10px;border-radius:4px;font:inherit;letter-spacing:.02em}
+.fzn a:hover,.fzn a:focus-visible{background:#2b1d16;color:#f1c14e;outline:none}
+.fzn a.fzn-home{color:#f1c14e;margin-right:8px}
+.fzn a[aria-current]{color:#150b0c;background:#b89a5e}
+@media print{.fzn{display:none}}</style><nav class="fzn" aria-label="Friend Zone pages"><a class="fzn-home" href="../">&lt;Friend Zone&gt;</a><a href="../barrow-deeps-death-ledger/">Death ledger</a><a href="../viewer/">Log viewer</a><a aria-current="page" href="../roster/">Roster</a><a href="../raid-decks/">Raid decks</a><a href="../loot-charter/">Loot charter</a></nav><!-- fznav:end -->
+
+
+
+<main>
+  <header class="mast">
+    <div class="tag">Friend Zone · The Barrow Deeps</div>
+    <h1>The roster</h1>
+    <p>These are the 16 of you who have stood at a boss with us: 4 nights in the Barrow Deeps, 45 boss pulls and 19 kills so far.</p>
+    <p>The little person on each card is how <a href="../barrow-deeps-death-ledger/#replay">the replays</a> draw you. Your race comes from the racial abilities you used in the log, and your class and spec from your talents.</p>
+  </header>
+
+  <div class="sheet">
+    <ul class="cards" id="cards"></ul>
+    <p class="key">A dark date like <b>Dec 17</b> is a night you were there for at least one boss pull. The counts are boss pulls you were in the raid for, and how many of those ended in a kill. Public groups some of you joined for other raids are not listed here.</p>
+  </div>
+
+  <footer>
+    <p>An unofficial guild site, not affiliated with or endorsed by Blizzard. World of Warcraft and Warcraft are trademarks or registered trademarks of Blizzard Entertainment, Inc., in the U.S. and/or other countries.</p>
+  </footer>
+</main>
+<script type="application/json" id="roster-data">{"nights":[{"d":"2026-12-12","pulls":4,"kills":0},{"d":"2026-12-17","pulls":10,"kills":5},{"d":"2026-12-26","pulls":17,"kills":7},{"d":"2026-12-29","pulls":14,"kills":7}],"people":[{"n":"Allina Hime","c":"Shaman","s":"Enhancement Shaman","note":"The same 17/34/0 on all 45 pulls.","at":[0,1,2,3],"guest":false,"pulls":45,"kills":19},{"n":"Crunchzug Supreme","c":"Warrior","s":"Protection Warrior · tank","note":"One pull in Fury (17/34/0): Khalith on December 17. It was a wipe.","at":[0,1,2,3],"guest":false,"pulls":45,"kills":19},{"n":"Ith Hass","c":"Shaman","s":"Restoration Shaman · healer","note":"Had 41 points in Restoration on night one and took seven back out.","at":[0,1,2,3],"guest":false,"pulls":45,"kills":19},{"n":"Versatile Boyfriend","c":"Druid","s":"Feral Druid · bear tank","note":"Four builds in four nights, and one point moved between the first and second boss on December 29.","at":[0,1,2,3],"guest":false,"pulls":45,"kills":19},{"n":"Goose Towhe","c":"Druid","s":"Balance Druid","note":"Moved two points into Restoration for December 29.","at":[1,2,3],"guest":false,"pulls":41,"kills":19},{"n":"Gorlanda Johnson","c":"Mage","s":"Arcane Mage","note":"One pull in Frost (17/0/34): the same Khalith wipe as Crunchzug's Fury.","at":[1,2,3],"guest":false,"pulls":41,"kills":19},{"n":"Jell David","c":"Priest","s":"Shadow Priest, then Holy","note":"Shadow for two nights and a healer on December 29.","at":[1,2,3],"guest":false,"pulls":41,"kills":19},{"n":"Pekkle Tuggs","c":"Hunter","s":"Survival Hunter","note":"Survival, which here means melee. Went to 16/10/25 on December 29.","at":[0,2,3],"guest":false,"pulls":35,"kills":14},{"n":"Night Càp","c":"Paladin","s":"Holy Paladin · healer","note":"Moved to 31/7/13 for December 26.","at":[0,1,2],"guest":false,"pulls":31,"kills":12},{"n":"Show Them","c":"Rogue","s":"Combat Rogue, then Subtlety","note":"Subtlety on December 26, except for one pull back in Combat: the Elder Tangleclaw kill, where nobody died.","at":[0,1,2],"guest":false,"pulls":31,"kills":12},{"n":"Whet Boosee","c":"Shaman","s":"Enhancement Shaman","note":"The same 17/34/0 as Allina Hime.","at":[0,1],"guest":false,"pulls":14,"kills":5},{"n":"Bubbles Blessing","c":"Paladin","s":"Retribution Paladin","note":"","at":[3],"guest":false,"pulls":14,"kills":7},{"n":"Calvao Bueno","c":"Rogue","s":"Subtlety Rogue","note":"The same 12/8/31 Show Them ran three nights earlier.","at":[3],"guest":false,"pulls":14,"kills":7},{"n":"Reesemoney Ogtripple","c":"Hunter","s":"Survival Hunter","note":"","at":[0],"guest":false,"pulls":4,"kills":0},{"n":"Viinny Teribledowns","c":"Warlock","s":"Affliction Warlock","note":"","at":[0],"guest":false,"pulls":4,"kills":0},{"n":"Boofus Gooba","c":"Warlock","s":"Warlock","note":"Never reached a boss, so the log never wrote down a spec.","at":[0],"guest":true,"pulls":0,"kills":0}]}</script>
+<script>
+/* Little characters for the replays: one per raider, drawn from scratch on the canvas.
+   Race comes from the racial abilities each of you used in the log, class and spec from the talents the log wrote down.
+   FZToon.draw(ctx, x, y, u, name, {dead, spin, flip, cls}) : (x, y) is where the dot used to be, u is the head's radius in pixels. */
+(function () {
+  var TAU = Math.PI * 2, INK = '#150b0c';
+  var SKIN = { troll: '#5aa9cc', orc: '#74ab4c', undead: '#bcc7a8', tauren: '#93613f', elf: '#f2cfa6', sky: '#bfe4f7', plain: '#e4bc92' };
+  var CC = { Warrior: '#C69B6D', Druid: '#FF7C0A', Shaman: '#2E8BFF', Paladin: '#F48CBA', Rogue: '#FFF468', Mage: '#3FC7EB', Hunter: '#AAD372', Priest: '#FFFFFF', Warlock: '#8788EE' };
+  // race: from racials in the log (Berserking, Cannibalize, War Stomp, Blood Fury; Skysight and Walk on Air for the sky elves). No racial seen means 'plain'.
+  var WHO = {
+    'Crunchzug Supreme': { c: 'Warrior', r: 'troll', k: 'shield' },
+    'Versatile Boyfriend': { c: 'Druid', r: 'sky', k: 'bear' },
+    'Ith Hass': { c: 'Shaman', r: 'tauren', k: 'totem', n: 1, heal: 1 },
+    'Night Càp': { c: 'Paladin', r: 'undead', k: 'hammer', hat: 'nightcap' },
+    'Jell David': { c: 'Priest', r: 'undead', k: 'halo' },
+    'Allina Hime': { c: 'Shaman', r: 'sky', k: 'totem', n: 3 },
+    'Show Them': { c: 'Rogue', r: 'sky', k: 'daggers' },
+    'Gorlanda Johnson': { c: 'Mage', r: 'undead', k: 'hat' },
+    'Calvao Bueno': { c: 'Rogue', r: 'troll', k: 'daggers' },
+    'Goose Towhe': { c: 'Druid', r: 'sky', k: 'moonkin' },
+    'Pekkle Tuggs': { c: 'Hunter', r: 'orc', k: 'dual' },
+    'Bubbles Blessing': { c: 'Paladin', r: 'undead', k: 'hammer', bubble: 1 },
+    'Whet Boosee': { c: 'Shaman', r: 'orc', k: 'totem', n: 1 },
+    'Viinny Teribledowns': { c: 'Warlock', r: 'orc', k: 'flame' },
+    'Reesemoney Ogtripple': { c: 'Hunter', r: 'orc', k: 'bow' },
+    'Boofus Gooba': { c: 'Warlock', r: 'plain', k: 'flame' }
+  };
+  var GEAR = { Warrior: 'shield', Druid: 'bear', Shaman: 'totem', Paladin: 'hammer', Rogue: 'daggers', Mage: 'hat', Hunter: 'bow', Priest: 'halo', Warlock: 'flame' };
+
+  function draw(c, x, y, u, name, o) {
+    o = o || {};
+    var w = WHO[name] || { c: o.cls || 'Warrior', r: 'plain', k: GEAR[o.cls] || 'shield' };
+    var col = CC[w.c] || '#ccc', skin = SKIN[w.r] || SKIN.plain, lw = Math.max(1.1, u * 0.17), dead = !!o.dead, sky = w.r === 'sky', elf = sky || w.r === 'elf', glow = sky ? '#8ff4ff' : '#7dff5e', fur = sky ? '#8fd0f0' : col;
+    function fs(fill, width) { c.fillStyle = fill; c.fill(); c.lineWidth = width || lw; c.strokeStyle = INK; c.stroke(); }
+    function circ(cx, cy, r, fill, width) { c.beginPath(); c.arc(cx * u, cy * u, r * u, 0, TAU); fs(fill, width); }
+    function poly(p, fill, width) { c.beginPath(); for (var i = 0; i < p.length; i += 2) c[i ? 'lineTo' : 'moveTo'](p[i] * u, p[i + 1] * u); c.closePath(); fs(fill, width); }
+    function line(p, stroke, width) { c.beginPath(); for (var i = 0; i < p.length; i += 2) c[i ? 'lineTo' : 'moveTo'](p[i] * u, p[i + 1] * u); c.lineWidth = width * u; c.strokeStyle = stroke; c.lineCap = 'round'; c.stroke(); }
+    function eyes(ex, ey, r) {
+      if (dead) { [-ex, ex].forEach(function (v) { line([v - r, ey - r, v + r, ey + r], INK, 0.14); line([v + r, ey - r, v - r, ey + r], INK, 0.14); }); return; }
+      c.fillStyle = INK; [-ex, ex].forEach(function (v) { c.beginPath(); c.arc(v * u, ey * u, r * u, 0, TAU); c.fill(); });
+    }
+    c.save(); c.translate(x, y); c.lineJoin = 'round';
+    if (o.spin) c.rotate(o.spin);
+    if (dead) { c.rotate(Math.PI / 2); c.globalAlpha *= 0.85; }
+    if (o.flip) c.scale(-1, 1);
+
+    if (sky && !dead && !o.spin) { [[-0.75, 1.34, 0.38], [0.75, 1.34, 0.38], [0, 1.26, 0.48]].forEach(function (q) { circ(q[0], q[1], q[2], '#f4fbff', lw * 0.7); }); c.fillStyle = '#f4fbff'; c.fillRect(-0.75 * u, 1.2 * u, 1.5 * u, 0.4 * u); }
+    if (w.k === 'bear') {           // a bear: the whole character is the form; a sky elf's fur is sky blue, with the class colour on paws and ears
+      circ(-0.95, 0.55, 0.42, col); circ(0.95, 0.55, 0.42, col);            // paws
+      c.beginPath(); c.ellipse(0, 0.45 * u, 1.15 * u, 0.85 * u, 0, 0, TAU); fs(fur);  // body
+      circ(-0.68, -1.08, 0.34, fur); circ(0.68, -1.08, 0.34, fur); if (sky) { circ(-0.68, -1.08, 0.15, col, 0.05); circ(0.68, -1.08, 0.15, col, 0.05); }          // ears
+      circ(0, -0.5, 0.92, fur);                                             // head
+      c.beginPath(); c.ellipse(0, -0.22 * u, 0.46 * u, 0.36 * u, 0, 0, TAU); fs(sky ? '#ffffff' : '#ffd9ae', lw * 0.8);   // muzzle
+      circ(0, -0.36, 0.14, INK, 0.1); eyes(0.36, -0.68, 0.12);
+    } else if (w.k === 'moonkin') { // an owl-bear with antlers and a beak
+      line([-0.45, -1.2, -0.75, -1.85, -1.1, -1.7], '#c9ae78', 0.2); line([-0.75, -1.85, -0.6, -2.2], '#c9ae78', 0.2);
+      line([0.45, -1.2, 0.75, -1.85, 1.1, -1.7], '#c9ae78', 0.2); line([0.75, -1.85, 0.6, -2.2], '#c9ae78', 0.2);
+      c.beginPath(); c.ellipse(0, 0.2 * u, 1.08 * u, 1.12 * u, 0, 0, TAU); fs(fur);
+      c.beginPath(); c.ellipse(0, 0.5 * u, 0.62 * u, 0.6 * u, 0, 0, TAU); fs(sky ? '#ffffff' : '#ffe2bd', lw * 0.7);       // belly feathers
+      poly([-1.02, 0.0, -1.5, 0.75, -0.9, 0.7], col); poly([1.02, 0.0, 1.5, 0.75, 0.9, 0.7], col);         // wings
+      if (dead) eyes(0.42, -0.42, 0.16); else { circ(-0.42, -0.42, 0.3, '#fff', lw * 0.7); circ(0.42, -0.42, 0.3, '#fff', lw * 0.7); eyes(0.42, -0.42, 0.13); }
+      poly([-0.2, -0.2, 0.2, -0.2, 0, 0.2], '#f1c14e', lw * 0.8);                                         // beak
+    } else {
+      // things carried behind the body
+      if (w.k === 'bow' || w.k === 'dual') { c.beginPath(); c.arc(0.55 * u, 0.2 * u, 1.05 * u, -1.25, 1.25); c.lineWidth = 0.2 * u; c.strokeStyle = '#7a4a22'; c.stroke(); line([0.88, -0.8, 0.88, 1.2], '#e8dcc0', 0.07); }
+      if (w.k === 'spear') { line([1.05, -1.9, 1.05, 1.25], '#7a4a22', 0.18); poly([1.05, -2.35, 0.82, -1.8, 1.28, -1.8], '#d8d8d8', lw * 0.7); }
+      if (w.k === 'totem') for (var t = 0; t < (w.n || 1); t++) {
+        var tx = [1.55, -1.55, 2.25][t], tc = ['#3aa76d', '#d9552b', '#3fb7e0'][t];
+        poly([tx - 0.28, 1.2, tx - 0.28, 0.1, tx + 0.28, 0.1, tx + 0.28, 1.2], '#8a5a34', lw * 0.8);
+        poly([tx - 0.4, 0.15, tx - 0.4, -0.25, tx + 0.4, -0.25, tx + 0.4, 0.15], tc, lw * 0.8);
+        c.fillStyle = INK; c.fillRect((tx - 0.16) * u, 0.4 * u, 0.1 * u, 0.1 * u); c.fillRect((tx + 0.06) * u, 0.4 * u, 0.1 * u, 0.1 * u); c.fillRect((tx - 0.12) * u, 0.72 * u, 0.24 * u, 0.08 * u);
+      }
+      // body in class colour
+      c.beginPath(); c.moveTo(-0.78 * u, 1.2 * u); c.lineTo(-0.62 * u, 0.25 * u); c.quadraticCurveTo(0, -0.25 * u, 0.62 * u, 0.25 * u); c.lineTo(0.78 * u, 1.2 * u); c.closePath(); fs(col);
+      circ(-0.86, 0.62, 0.24, skin, lw * 0.8); circ(0.86, 0.62, 0.24, skin, lw * 0.8);                    // hands
+      // ears and horns go behind the head
+      if (w.r === 'troll') { poly([-0.7, -0.75, -1.55, -1.0, -0.78, -0.3], skin, lw * 0.8); poly([0.7, -0.75, 1.55, -1.0, 0.78, -0.3], skin, lw * 0.8); }
+      if (w.r === 'orc') { poly([-0.72, -0.8, -1.15, -1.05, -0.8, -0.4], skin, lw * 0.8); poly([0.72, -0.8, 1.15, -1.05, 0.8, -0.4], skin, lw * 0.8); }
+      if (elf) { poly([-0.66, -0.8, -1.95, -1.75, -0.84, -0.22], skin, lw * 0.8); poly([0.66, -0.8, 1.95, -1.75, 0.84, -0.22], skin, lw * 0.8); }
+      if (w.r === 'tauren') {
+        c.lineCap = 'round'; [-1, 1].forEach(function (s) { c.beginPath(); c.moveTo(s * 0.7 * u, -0.95 * u); c.quadraticCurveTo(s * 1.45 * u, -1.0 * u, s * 1.25 * u, -1.75 * u); c.lineWidth = 0.34 * u; c.strokeStyle = INK; c.stroke(); c.lineWidth = 0.2 * u; c.strokeStyle = '#efe6d2'; c.stroke(); });
+      }
+      if (w.r === 'troll' && w.k !== 'hat') poly([-0.3, -1.25, -0.2, -2.0, 0, -1.45, 0.12, -2.15, 0.3, -1.4, 0.5, -1.8, 0.42, -1.1], '#e0522a', lw * 0.8);   // mohawk
+      circ(0, -0.55, 0.86, skin);                                                                         // head
+      if (elf) poly([-0.9, -0.72, -0.84, -1.3, -0.3, -1.62, 0.45, -1.56, 0.92, -1.08, 0.9, -0.72, 0.5, -1.12, -0.1, -1.0, -0.5, -1.14], sky ? '#f6f9ff' : '#f3d36b', lw * 0.8);   // swept hair: blond, or silver on a sky elf
+      // faces
+      if (w.r === 'undead') {
+        if (dead) eyes(0.32, -0.62, 0.15); else { circ(-0.32, -0.62, 0.23, '#22180f', 0.1); circ(0.32, -0.62, 0.23, '#22180f', 0.1); c.fillStyle = '#f6e04a'; [-0.32, 0.32].forEach(function (v) { c.beginPath(); c.arc(v * u, -0.62 * u, 0.1 * u, 0, TAU); c.fill(); }); }
+        line([-0.34, -0.14, 0.34, -0.14], INK, 0.09); [-0.22, 0, 0.22].forEach(function (v) { line([v, -0.24, v, -0.04], INK, 0.07); });   // stitched mouth
+      } else if (w.r === 'tauren') {
+        eyes(0.36, -0.82, 0.12);
+        c.beginPath(); c.ellipse(0, -0.25 * u, 0.5 * u, 0.36 * u, 0, 0, TAU); fs('#c79b77', lw * 0.8);
+        c.fillStyle = INK; c.fillRect(-0.22 * u, -0.34 * u, 0.1 * u, 0.12 * u); c.fillRect(0.12 * u, -0.34 * u, 0.1 * u, 0.12 * u);
+        c.beginPath(); c.arc(0, -0.02 * u, 0.16 * u, 0.2, Math.PI - 0.2); c.lineWidth = 0.09 * u; c.strokeStyle = '#f1c14e'; c.stroke();   // nose ring
+      } else {
+        eyes(0.32, -0.66, 0.13);
+        if (w.r === 'troll') { [-1, 1].forEach(function (s) { c.beginPath(); c.moveTo(s * 0.2 * u, -0.12 * u); c.quadraticCurveTo(s * 0.62 * u, -0.1 * u, s * 0.72 * u, -0.95 * u); c.quadraticCurveTo(s * 0.4 * u, -0.4 * u, s * 0.2 * u, -0.12 * u); fs('#fffaf0', lw * 0.7); }); }
+        else if (w.r === 'orc') { line([-0.5, -0.9, -0.14, -0.8], INK, 0.11); line([0.5, -0.9, 0.14, -0.8], INK, 0.11); poly([-0.36, -0.12, -0.26, -0.46, -0.14, -0.12], '#fffaf0', lw * 0.6); poly([0.36, -0.12, 0.26, -0.46, 0.14, -0.12], '#fffaf0', lw * 0.6); line([-0.36, -0.12, 0.36, -0.12], INK, 0.08); }
+        else if (elf) { line([-0.16, -0.2, 0.2, -0.3], INK, 0.09); }   // a smirk
+        else { c.beginPath(); c.arc(0, -0.34 * u, 0.2 * u, 0.25, Math.PI - 0.25); c.lineWidth = 0.09 * u; c.strokeStyle = INK; c.stroke(); }
+      }
+      // what the class wears and carries
+      if (w.k === 'totem') {   // a wolf pelt for a hood, and lightning in hand (water for the healer)
+        poly([-0.75, -1.2, -0.72, -1.98, -0.28, -1.48], '#8d8f98', lw * 0.8); poly([0.75, -1.2, 0.72, -1.98, 0.28, -1.48], '#8d8f98', lw * 0.8);
+        poly([-0.93, -0.76, -0.88, -1.2, -0.5, -1.5, 0, -1.58, 0.5, -1.5, 0.88, -1.2, 0.93, -0.76, 0.5, -1.04, 0.14, -0.9, 0, -0.74, -0.14, -0.9, -0.5, -1.04], '#8d8f98', lw * 0.8);
+        c.fillStyle = INK; c.beginPath(); c.arc(0, -0.82 * u, 0.11 * u, 0, TAU); c.fill();
+        c.fillStyle = '#ffe14a'; [-0.34, 0.34].forEach(function (v) { c.beginPath(); c.arc(v * u, -1.24 * u, 0.09 * u, 0, TAU); c.fill(); });
+        if (w.heal) { poly([0.9, -0.42, 1.2, 0.18, 0.9, 0.5, 0.6, 0.18], '#58c8ff', lw * 0.7); }
+        else poly([0.66, 0.58, 1.34, -0.5, 0.98, -0.5, 1.62, -1.8, 0.4, -0.08, 0.9, -0.08], '#ffe14a', lw * 0.5);
+      }
+      if (w.k === 'daggers') {
+        poly([-0.92, -0.84, 0.92, -0.84, 0.88, -0.48, -0.88, -0.48], '#a8261a', lw * 0.7);                // mask
+        if (!dead) { c.fillStyle = elf ? glow : '#fff'; [-0.32, 0.32].forEach(function (v) { c.beginPath(); c.arc(v * u, -0.66 * u, 0.15 * u, 0, TAU); c.fill(); }); if (!elf) eyes(0.32, -0.66, 0.08); } else eyes(0.32, -0.66, 0.13);
+        poly([-0.86, 0.5, -1.25, -0.25, -0.98, 0.42], '#dfe3e6', lw * 0.6); poly([0.86, 0.5, 1.25, -0.25, 0.98, 0.42], '#dfe3e6', lw * 0.6);
+      }
+      if (w.k === 'hat') {
+        poly([-1.1, -1.05, 1.1, -1.05, 0.25, -1.3, 0.5, -2.6, -0.4, -1.3], '#3a56c8');                     // pointy hat
+        c.fillStyle = '#f1c14e'; c.beginPath(); c.arc(0.12 * u, -1.75 * u, 0.14 * u, 0, TAU); c.fill();
+        line([-0.86, 1.2, -0.86, -0.5], '#7a4a22', 0.14); circ(-0.86, -0.65, 0.2, '#9ef0ff', lw * 0.6);    // staff
+      }
+      if (w.k === 'halo') { c.beginPath(); c.ellipse(0, -1.7 * u, 0.62 * u, 0.2 * u, 0, 0, TAU); c.lineWidth = 0.26 * u; c.strokeStyle = INK; c.stroke(); c.lineWidth = 0.14 * u; c.strokeStyle = '#f1c14e'; c.stroke(); }
+      if (w.k === 'hammer') { line([0.9, 0.7, 1.2, -1.3], '#7a4a22', 0.18); poly([0.72, -1.95, 1.78, -1.8, 1.7, -1.15, 0.64, -1.3], '#f1c14e'); }
+      if (w.hat === 'nightcap') { poly([-0.85, -1.05, 0.85, -1.05, 0.55, -1.5, 1.2, -1.95, 1.25, -1.45, -0.2, -1.75], '#f4f0ff'); circ(1.28, -1.35, 0.2, '#f4f0ff', lw * 0.7); }
+      if (w.k === 'shield') {
+        line([0.92, 0.6, 1.35, -1.45], '#d8dce0', 0.24); line([0.72, 0.1, 1.2, 0.2], '#7a4a22', 0.14);      // sword
+        circ(-0.82, 0.5, 0.72, '#8d6b3f'); circ(-0.82, 0.5, 0.26, '#f1c14e', lw * 0.7);                    // shield
+      }
+      if (w.k === 'flame') {
+        poly([-0.9, -1.05, 0.9, -1.05, 0.7, -1.45, 0, -1.6, -0.7, -1.45], '#4b2a78');                      // hood
+        [-1, 1].forEach(function (s) { c.beginPath(); c.moveTo(s * 0.6 * u, -1.4 * u); c.quadraticCurveTo(s * 1.3 * u, -1.5 * u, s * 1.05 * u, -2.05 * u); c.lineWidth = 0.3 * u; c.strokeStyle = INK; c.lineCap = 'round'; c.stroke(); c.lineWidth = 0.16 * u; c.strokeStyle = '#d9c9a0'; c.stroke(); });
+        poly([0.6, 0.45, 0.86, -0.35, 1.0, 0.1, 1.2, -0.15, 1.14, 0.5], '#74e04a', lw * 0.6);               // fel flame
+      }
+      if (w.k === 'dual') [-1, 1].forEach(function (s) { poly([s * 0.74, 0.42, s * 1.0, -0.55, s * 1.14, 0.0, s * 1.42, -0.42, s * 1.46, 0.14, s * 1.8, -0.08, s * 1.2, 0.74], '#dfe3e6', lw * 0.6); });   // a claw in each hand
+      if (elf) { line([-0.2, -0.92, -1.3, -1.3], INK, 0.1); line([0.2, -0.92, 1.3, -1.3], INK, 0.1); if (w.k !== 'daggers' && !dead) { c.fillStyle = glow; [-0.32, 0.32].forEach(function (v) { c.beginPath(); c.arc(v * u, -0.66 * u, 0.1 * u, 0, TAU); c.fill(); }); } }   // long eyebrows, green eyes
+      if (w.k === 'bow' || w.k === 'dual' || w.k === 'spear') poly([-0.95, -1.0, 0.95, -1.0, 0.5, -1.45, -0.1, -1.55, -0.7, -1.3], '#4f7a2c');   // hunter's cap
+      if (w.k === 'bow' || w.k === 'dual' || w.k === 'spear') poly([0.35, -1.4, 0.95, -2.2, 0.72, -1.3], '#e0522a', lw * 0.6);                   // feather
+      if (w.bubble && !dead) { c.beginPath(); c.arc(0, -0.05 * u, 1.75 * u, 0, TAU); c.fillStyle = 'rgba(255,236,150,.22)'; c.fill(); c.lineWidth = 0.1 * u; c.strokeStyle = 'rgba(255,236,150,.9)'; c.stroke(); }
+    }
+    c.restore();
+  }
+  window.FZToon = { draw: draw, who: WHO, on: true };
+})();
+
+</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('roster-data').textContent), list = document.getElementById('cards');
+  var CC = {Warrior: '#C69B6D', Druid: '#FF7C0A', Shaman: '#2E8BFF', Paladin: '#F48CBA', Rogue: '#FFF468', Mage: '#3FC7EB', Hunter: '#AAD372', Priest: '#FFFFFF', Warlock: '#8788EE'};
+  var RACE = {troll: 'Troll', orc: 'Orc', undead: 'Undead', tauren: 'Tauren', sky: 'Sky elf', elf: 'Elf'};
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function day(d) { var p = d.split('-'); return MON[+p[1] - 1] + ' ' + (+p[2]); }
+  var pics = [];
+  D.people.forEach(function (p) {
+    var li = el('li', 'card'), cv = el('canvas', 'pic'), who = window.FZToon.who[p.n] || {}, race = RACE[who.r] || '';
+    li.style.setProperty('--cls', CC[p.c] || '#b89a5e');
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', p.n + ', drawn as ' + (race ? (/^[AEIOU]/.test(race) ? 'an ' : 'a ') + race.toLowerCase() + ' ' : 'a ') + p.c.toLowerCase());
+    li.appendChild(cv); pics.push([cv, p]);
+    var h = el('h2', '', p.n); if (p.guest) h.appendChild(el('span', 'tag', 'guest')); li.appendChild(h);
+    li.appendChild(el('p', 'what', (race ? race + ' · ' : '') + p.s));
+    var ul = el('ul', 'nights'); ul.setAttribute('aria-label', 'Raid nights');
+    D.nights.forEach(function (n, i) { var there = p.at.indexOf(i) >= 0, d = el('li', there ? 'in' : '', day(n.d)); d.setAttribute('aria-label', day(n.d) + (there ? ': there' : ': not there')); ul.appendChild(d); });
+    li.appendChild(ul);
+    li.appendChild(el('p', 'count', p.guest ? 'Came along for part of a night and never reached a boss.'
+      : p.at.length + (p.at.length === 1 ? ' night, ' : ' nights, ') + p.pulls + ' boss pulls, ' + p.kills + (p.kills === 1 ? ' kill' : ' kills')));
+    if (p.note && !p.guest) li.appendChild(el('p', 'note', p.note));
+    list.appendChild(li);
+  });
+  function paint() {
+    var dpr = Math.min(3, window.devicePixelRatio || 1);
+    pics.forEach(function (q) {
+      var cv = q[0], w = 92, h = 100, c = cv.getContext('2d'); cv.width = w * dpr; cv.height = h * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.beginPath(); c.ellipse(w / 2, 82, 24, 6, 0, 0, 6.2832); c.fillStyle = 'rgba(0,0,0,.35)'; c.fill();
+      window.FZToon.draw(c, w / 2, 60, 17, q[1].n, {cls: q[1].c});
+    });
+  }
+  paint(); window.addEventListener('resize', paint);
+})();
+</script>
+</body>
+</html>

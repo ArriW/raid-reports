@@ -22,6 +22,7 @@ WORK = os.path.dirname(SITE)
 PAGES = [("home", "", "Friend Zone"),
          ("ledger", "barrow-deeps-death-ledger/", "Death ledger"),
          ("viewer", "viewer/", "Log viewer"),
+         ("roster", "roster/", "Roster"),
          ("decks", "raid-decks/", "Raid decks"),
          ("charter", "loot-charter/", "Loot charter")]
 
