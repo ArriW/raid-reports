@@ -46,7 +46,7 @@ def nav(current, depth, extra=""):
             % (NAV_CSS + extra, "".join(links)))
 
 def with_nav(html, current, depth, extra=""):
-    html = re.sub(r"<!-- fznav:start -->[\s\S]*?<!-- fznav:end -->\n?", "", html)
+    html = re.sub(r"\n?<!-- fznav:start -->[\s\S]*?<!-- fznav:end -->\n?", "", html)
     m = re.search(r"<body[^>]*>", html)
     if not m: sys.exit("no <body> in a page meant for navigation (%s)" % current)
     return html[:m.end()] + "\n" + nav(current, depth, extra) + "\n" + html[m.end():]
