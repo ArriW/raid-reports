@@ -242,6 +242,11 @@ a { color: var(--accent); }
 .rp-legend i { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin-right: 4px; border-radius: 50%; }
 @media (max-width: 820px) { .rp-stage { grid-template-columns: 1fr; } .rp-roster { display: grid; grid-template-columns: 1fr 1fr; } }
 /* replay:end */
+.logs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.logs li { border: 1px solid var(--gilt); border-radius: 5px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; background: rgba(255,255,255,.18); }
+.logs a { font-family: var(--display); font-size: 21px; text-decoration: none; }
+.logs a:hover, .logs a:focus-visible { text-decoration: underline; }
+.logs span { font-size: 14px; color: var(--muted); }
 /* chat log */
 .log { background: var(--night); border: 1px solid var(--gilt); outline: 1px solid var(--night); color: var(--cream); }
 .entry { border-top: 1px solid rgba(184,154,94,0.22); }
@@ -618,6 +623,19 @@ footer .legal { font-size: 12px; line-height: 1.4; }
   </div>
 </section>
 
+<!-- logs:start -->
+<section>
+  <div class="sechead"><h2>Check it yourself</h2>
+    <p>Every number on this page comes from four combat logs, and here they are. Each download is one raid night as an ordinary combat log file. They hold only what was logged inside the Barrow Deeps, with no dungeon runs and nobody from outside the raid.</p></div>
+  <ul class="logs">
+    <li><a href="https://github.com/ArriW/raid-reports/releases/download/barrow-deeps-logs/barrow-deeps-2026-12-12.zip">December 12</a><span>4 boss pulls, no kills, 0.9 MB</span></li>
+    <li><a href="https://github.com/ArriW/raid-reports/releases/download/barrow-deeps-logs/barrow-deeps-2026-12-17.zip">December 17</a><span>10 boss pulls, 5 kills, 3.3 MB</span></li>
+    <li><a href="https://github.com/ArriW/raid-reports/releases/download/barrow-deeps-logs/barrow-deeps-2026-12-26.zip">December 26</a><span>17 boss pulls, 7 kills, 4.5 MB</span></li>
+    <li><a href="https://github.com/ArriW/raid-reports/releases/download/barrow-deeps-logs/barrow-deeps-2026-12-29.zip">December 29</a><span>14 boss pulls, 7 kills, 4.9 MB</span></li>
+  </ul>
+  <p>They were logged from Crunchzug's seat, so anything out of his range is missing. How they were cut is written up on <a href="https://github.com/ArriW/raid-reports/releases/tag/barrow-deeps-logs">the download page</a>.</p>
+</section>
+<!-- logs:end -->
 <footer>
   <p><strong>Where this comes from.</strong> Four combat log files recorded by Crunchzug Supreme on December 12, 17, 26 and 29, 2026, cut down to the time spent inside the Barrow Deeps. Trash is included.</p>
   <p>A death is charged to the last thing that hit the player in the 20 seconds before. Feign Death is not counted as a death, and a death the log records twice, 15 seconds apart with nothing in between, is counted once. Time spent dead is counted during boss fights only and ends when the player next casts something. Friendly-fire totals count damage one player's spells did to another. A snowball is counted when the log shows it landing, or being thrown with no landing beside it. Torment figures count damage dealt to a player while the log marks that player as mind-controlled. Specs and talent points are what the game wrote down for each raider at each boss pull. In the Sonya section every count, rate and time is from the log, and &ldquo;it dies after&rdquo; is that rate carried forward, not something that happened. How her abilities are meant to work comes from the guild's raid deck (which has the 6:30 berserk) and from the guides at <a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps/sonya-darkhallow">Method</a>, <a href="https://classicwowforever.com/boss-guides/sonya-darkhallow/">Classic WoW Forever</a>, <a href="https://kami-labs.fr/en/wow-forever/derniers-boss-des-profondeurs-des-saisons-wow-forever/">Kami Labs</a> and the <a href="https://warcraft.wiki.gg/wiki/Sonya_Darkhallow">Warcraft Wiki</a>, read on December 30.</p>
