@@ -11,11 +11,10 @@ What it does:
 3. Puts the navigation bar at the top of every page of the site, this
    repository's own pages included.
 
-The copies are changed in two ways only: the owner's first name in the decks
-becomes his character's name, and the charter's two placeholders are filled in.
+The copies are changed in two ways only: a name in the decks becomes a character's name, and the charter's two placeholders are filled in.
 The build stops if a private detail is still in any page afterwards.
 """
-import io, os, re, shutil, sys
+import io, json, os, re, shutil, sys
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.dirname(SITE)
@@ -56,7 +55,12 @@ def write(p, s):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     io.open(p, "w", encoding="utf-8", newline="").write(s)
 
-PRIVATE = re.compile(r"arrington|arrin\b|walters|[A-Z]:\\\\?Users|/Users/|AppData|gmail\.com|discord\.gg|webhook", re.I)
+# Names to keep off the site live in _src/private.json, which is not part of this repository:
+# {"swap": {"text in a page": "what the site shows instead"}, "never": ["a word that must not appear"]}
+try: LOCAL = json.load(io.open(os.path.join(SITE, "_src", "private.json"), encoding="utf-8"))
+except OSError: sys.exit("_src/private.json is missing; without it the pages cannot be checked for private details")
+PRIVATE = re.compile("|".join([re.escape(w) for w in LOCAL["never"] + [os.path.basename(os.path.expanduser("~"))]]
+                              + [r"[A-Z]:\\\\?Users", "/Users/", "AppData", r"gmail\.com", r"discord\.gg", "webhook"]), re.I)
 
 def check(path, html):
     m = PRIVATE.search(html)
@@ -66,7 +70,8 @@ def decks():
     src, dst = os.path.join(WORK, "raid-decks"), os.path.join(SITE, "raid-decks")
     names = sorted(f for f in os.listdir(src) if f.endswith(".html"))
     for f in names:
-        html = read(os.path.join(src, f)).replace("(Arrington)", "(Crunchzug)")
+        html = read(os.path.join(src, f))
+        for old, new in LOCAL["swap"].items(): html = html.replace(old, new)
         html = with_nav(html, "decks", 1)
         check(f, html)
         write(os.path.join(dst, f), html)

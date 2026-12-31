@@ -1,0 +1,11 @@
+/* Additions of the public copy; the look itself is the viewer's own style.css. */
+.brand a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+.brand a:hover, .brand a:focus-visible { border-bottom-color: currentColor; outline: none; }
+.brand span { color: var(--text-2); font-weight: 400; margin-left: 4px; }
+#followBtn { display: none !important; }
+/* The site's navigation bar (build_site.py puts it at the top of the page) asks for a full row; this page
+   is a column as tall as the window, so here the bar is as tall as its links. */
+body > .fzn { flex: none; }
+.public-note { margin: auto 0 0; padding-top: 6px; color: var(--muted); font-size: 12px; }
+/* the line shown while a night downloads stays readable while the rest waits */
+main.stale:has(> #banner.info:not([hidden])) { opacity: 1; }

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friend Zone log viewer</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="public.css">
+</head>
+<body>
+<!-- fznav:start --><style>.fzn{all:initial;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;padding:7px 14px;background:#150b0c;border-bottom:1px solid #b89a5e;font:15px/1.3 "Marcellus",Georgia,"Times New Roman",serif;position:relative;z-index:50;flex:0 0 100%;box-sizing:border-box}
+.fzn a{color:#ecdcc0;text-decoration:none;padding:5px 10px;border-radius:4px;font:inherit;letter-spacing:.02em}
+.fzn a:hover,.fzn a:focus-visible{background:#2b1d16;color:#f1c14e;outline:none}
+.fzn a.fzn-home{color:#f1c14e;margin-right:8px}
+.fzn a[aria-current]{color:#150b0c;background:#b89a5e}
+@media print{.fzn{display:none}}</style><nav class="fzn" aria-label="Friend Zone pages"><a class="fzn-home" href="../">&lt;Friend Zone&gt;</a><a href="../barrow-deeps-death-ledger/">Death ledger</a><a aria-current="page" href="../viewer/">Log viewer</a><a href="../raid-decks/">Raid decks</a><a href="../loot-charter/">Loot charter</a></nav><!-- fznav:end -->
+
+
+
+<header class="top">
+  <div class="brand"><a href="../">Friend Zone</a> <span>Log viewer</span></div>
+  <div class="picker" id="picker">
+    <button id="logBtn" class="pick-btn" type="button" aria-haspopup="dialog" aria-expanded="false"></button>
+    <div id="logPanel" class="panel" role="dialog" aria-label="Choose a log" hidden>
+      <div class="panel-top">
+        <input id="logSearch" type="search" placeholder="Find a dungeon, boss or day" autocomplete="off" spellcheck="false">
+        <div id="logKinds" class="chips"></div>
+      </div>
+      <div id="logList" class="log-list"></div>
+    </div>
+  </div>
+  <button id="followBtn" class="toggle" type="button" hidden aria-pressed="false"
+    title="Switch to the newest log file as the game creates it and keep the latest pull selected"><span class="dot"></span>Follow live</button>
+  <span id="logStatus" class="status"></span>
+  <nav id="modeTabs" class="tabs" aria-label="View"></nav>
+  <details id="diag" class="diag">
+    <summary id="diagSummary">Log check</summary>
+    <div id="diagBody" class="diag-body"></div>
+  </details>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="filters">
+      <input id="fightSearch" type="search" placeholder="Find a boss or enemy" autocomplete="off" spellcheck="false" aria-label="Find a boss or enemy">
+      <select id="placeSelect" aria-label="Place" hidden></select>
+      <div class="chips" id="kindChips"></div>
+      <div class="found" id="found" hidden></div>
+    </div>
+    <div id="fightList" class="fight-list"></div>
+  </aside>
+
+  <main>
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="summary" id="summary"></section>
+
+    <div id="deathsView" class="row deaths" hidden>
+      <section class="card">
+        <h2 id="deathsTitle">Deaths</h2>
+        <div id="deathChips" class="chips"></div>
+        <div id="deathList" class="table-wrap"></div>
+      </section>
+      <section class="card">
+        <h2 id="recapTitle">Last seconds</h2>
+        <p class="say" id="recapSay"></p>
+        <div id="recap" class="table-wrap"></div>
+      </section>
+    </div>
+
+    <div id="meters" class="stack">
+    <div class="row two">
+      <section class="card">
+        <h2 id="playersTitle">Players</h2>
+        <div id="players" class="table-wrap"></div>
+      </section>
+      <section class="card">
+        <h2 id="tlTitle">Over time</h2>
+        <p class="note" id="tlNote"></p>
+        <div id="timeline" class="chart"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 id="spellsTitle">Spells</h2>
+      <p class="note" id="spellsNote"></p>
+      <div id="spells" class="table-wrap"></div>
+      <div id="sheet" hidden></div>
+    </section>
+
+    <div class="row two" id="spellDetail">
+      <section class="card">
+        <h2 id="outTitle">Outcomes</h2>
+        <p class="note" id="outNote"></p>
+        <div id="outcomes" class="table-wrap"></div>
+      </section>
+      <section class="card">
+        <h2 id="histTitle">Hit sizes</h2>
+        <div id="histLegend" class="legend"></div>
+        <div id="hist" class="chart"></div>
+      </section>
+    </div>
+    </div>
+    <p class="public-note">These are our four Barrow Deeps raid nights of December 2026, logged from one raider’s seat. The game icons belong to Blizzard Entertainment.</p>
+  </main>
+</div>
+
+<div id="tooltip" class="tooltip" hidden></div>
+<script src="backend.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
