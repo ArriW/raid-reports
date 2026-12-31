@@ -3,34 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Friend Zone raid reports</title>
-<meta name="description" content="Raid reports for the guild Friend Zone, built from our combat logs.">
+<title>Friend Zone</title>
+<meta name="description" content="Friend Zone, a WoW: Forever guild: raid reports, our combat logs, boss notes and the loot charter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Metamorphous&family=Marcellus&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Metamorphous&family=Marcellus&family=Marcellus+SC&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; min-height: 100vh; background: #2b1d16; color: #2a1a10; font-family: "Alegreya", Georgia, serif; font-size: 19px; line-height: 1.5; display: flex; justify-content: center; align-items: flex-start; padding: 48px 16px; box-sizing: border-box; }
-  main { background: #efe0bd; border: 2px solid #b89a5e; border-radius: 6px; max-width: 640px; width: 100%; padding: 32px 36px 36px; box-sizing: border-box; }
-  .tag { font-family: "Marcellus", Georgia, serif; letter-spacing: .08em; color: #5c4326; font-size: 15px; }
-  h1 { font-family: "Metamorphous", Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 6px 0 14px; color: #a8320f; }
-  ul { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid #c9ae78; }
-  li { padding: 14px 0; border-bottom: 1px solid #c9ae78; }
-  a { color: #1f5c7a; font-family: "Marcellus", Georgia, serif; font-size: 23px; text-decoration: none; }
-  a:hover, a:focus-visible { text-decoration: underline; }
-  li p { margin: 2px 0 0; color: #5c4326; font-size: 17px; }
-  a.sm { font: inherit; text-decoration: underline; }
-  p { margin: 0; }
+/* Same sheet as the death ledger: parchment on dark leather, a dark gold-lettered masthead, ruled rows. */
+:root { color-scheme: light; --leather: #2b1d16; --night: #150b0c; --paper: #efe0bd; --ink: #2a1a10; --muted: #5c4326; --rule: #c9ae78; --gilt: #b89a5e; --gold: #f1c14e; --cream: #ecdcc0; --accent: #1f5c7a; --dead: #a8320f; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--leather); color: var(--ink); font-family: "Alegreya", Georgia, serif; font-size: 18px; line-height: 1.5; }
+main { max-width: 860px; margin: 0 auto; padding: 36px 16px 64px; display: flex; flex-direction: column; gap: 18px; }
+.mast { background: var(--night); border: 1px solid var(--gilt); border-radius: 6px; padding: 30px 32px 28px; color: var(--cream); }
+.mast .tag { font-family: "Marcellus SC", "Marcellus", Georgia, serif; letter-spacing: .1em; color: var(--gilt); font-size: 15px; }
+h1 { font-family: "Metamorphous", "Marcellus", Georgia, serif; font-weight: 400; font-size: clamp(40px, 9vw, 68px); line-height: 1.05; margin: 6px 0 12px; color: var(--gold); text-wrap: balance; }
+.mast p { margin: 0; max-width: 54ch; font-size: 20px; line-height: 1.4; }
+.sheet { background: var(--paper); border: 2px solid var(--gilt); border-radius: 6px; padding: 8px 32px 14px; }
+.row { display: grid; grid-template-columns: 150px 1fr; gap: 6px 26px; padding: 22px 0; border-top: 1px solid var(--rule); }
+.row:first-child { border-top: 0; }
+h2 { font-family: "Marcellus SC", "Marcellus", Georgia, serif; font-weight: 400; font-size: 16px; letter-spacing: .1em; color: var(--muted); margin: 7px 0 0; }
+.row a.big { font-family: "Marcellus", Georgia, serif; font-size: 26px; line-height: 1.2; color: var(--accent); text-decoration: none; }
+.row a.big:hover, .row a.big:focus-visible { text-decoration: underline; }
+.row p { margin: 4px 0 0; max-width: 58ch; }
+.row a { color: var(--accent); }
+.more { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: 16px; }
+footer { color: #b9a587; font-size: 14px; line-height: 1.45; padding: 4px 6px; }
+footer p { margin: 0; max-width: 80ch; }
+@media (max-width: 620px) { .row { grid-template-columns: 1fr; } .sheet, .mast { padding-left: 20px; padding-right: 20px; } h2 { margin: 0; } }
 </style>
 </head>
 <body>
+<!-- fznav:start --><style>.fzn{all:initial;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;padding:7px 14px;background:#150b0c;border-bottom:1px solid #b89a5e;font:15px/1.3 "Marcellus",Georgia,"Times New Roman",serif;position:relative;z-index:50;flex:0 0 100%;box-sizing:border-box}
+.fzn a{color:#ecdcc0;text-decoration:none;padding:5px 10px;border-radius:4px;font:inherit;letter-spacing:.02em}
+.fzn a:hover,.fzn a:focus-visible{background:#2b1d16;color:#f1c14e;outline:none}
+.fzn a.fzn-home{color:#f1c14e;margin-right:8px}
+.fzn a[aria-current]{color:#150b0c;background:#b89a5e}
+@media print{.fzn{display:none}}</style><nav class="fzn" aria-label="Friend Zone pages"><a class="fzn-home" aria-current="page" href="./">&lt;Friend Zone&gt;</a><a href="barrow-deeps-death-ledger/">Death ledger</a><a href="raid-decks/">Raid decks</a><a href="loot-charter/">Loot charter</a></nav><!-- fznav:end -->
+
+
+
 <main>
-  <div class="tag">&lt;Friend Zone&gt;</div>
-  <h1>Raid reports</h1>
-  <p>What our combat logs say happened, with the numbers checked and the jokes left in.</p>
-  <ul>
-    <li><a href="barrow-deeps-death-ledger/">The Barrow Deeps death ledger</a>
-      <p>Four nights, 349 deaths, one award each, and a replay of all nine Sonya Darkhallow attempts. The <a class="sm" href="https://github.com/ArriW/raid-reports/releases/tag/barrow-deeps-logs">combat logs</a> are there to download.</p></li>
-  </ul>
+  <header class="mast">
+    <div class="tag">WoW: Forever</div>
+    <h1>Friend Zone</h1>
+    <p>Everything the guild has written down lives here: what happened in our raids, the logs behind it, notes on each boss, and how loot is handed out.</p>
+  </header>
+
+  <div class="sheet">
+    <section class="row">
+      <h2>Raid reports</h2>
+      <div>
+        <a class="big" href="barrow-deeps-death-ledger/">The Barrow Deeps death ledger</a>
+        <p>Four nights, 349 deaths and an award for each of you, read straight out of the combat log.</p>
+        <div class="more">
+          <a href="barrow-deeps-death-ledger/#sonya-acts">Sonya Darkhallow, what the logs say</a>
+          <a href="barrow-deeps-death-ledger/#replay">Replay of all nine Sonya attempts</a>
+          <a href="barrow-deeps-death-ledger/#snowballs">The snowball ledger</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Our logs</h2>
+      <div>
+        <a class="big" href="https://github.com/ArriW/raid-reports/releases/tag/barrow-deeps-logs">The combat log files</a>
+        <p>The four Barrow Deeps nights as ordinary combat log files, one download per night, so you can check any number in the report or look at your own play.</p>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Boss notes</h2>
+      <div>
+        <a class="big" href="raid-decks/">Raid decks</a>
+        <p>A short slide deck for every boss we have notes on, with where each part comes from. Use the arrow keys to move between slides.</p>
+        <div class="more">
+          <a href="raid-decks/onyxia.html">Onyxia</a>
+          <a href="raid-decks/hyjal-summit-bandalar.html">Hyjal Summit, from the first boss</a>
+          <a href="raid-decks/barrow-deeps-chillhowl.html">The Barrow Deeps, from the first boss</a>
+          <a href="raid-decks/barrow-deeps-sonya-darkhallow.html">Sonya Darkhallow</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Loot</h2>
+      <div>
+        <a class="big" href="loot-charter/">The loot charter</a>
+        <p>One page on how gear is handed out in our raids. Please read it before you join one.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>An unofficial guild site, not affiliated with or endorsed by Blizzard. World of Warcraft and Warcraft are trademarks or registered trademarks of Blizzard Entertainment, Inc., in the U.S. and/or other countries.</p>
+  </footer>
 </main>
 </body>
 </html>

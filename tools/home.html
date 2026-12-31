@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friend Zone</title>
+<meta name="description" content="Friend Zone, a WoW: Forever guild: raid reports, our combat logs, boss notes and the loot charter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Metamorphous&family=Marcellus&family=Marcellus+SC&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Same sheet as the death ledger: parchment on dark leather, a dark gold-lettered masthead, ruled rows. */
+:root { color-scheme: light; --leather: #2b1d16; --night: #150b0c; --paper: #efe0bd; --ink: #2a1a10; --muted: #5c4326; --rule: #c9ae78; --gilt: #b89a5e; --gold: #f1c14e; --cream: #ecdcc0; --accent: #1f5c7a; --dead: #a8320f; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--leather); color: var(--ink); font-family: "Alegreya", Georgia, serif; font-size: 18px; line-height: 1.5; }
+main { max-width: 860px; margin: 0 auto; padding: 36px 16px 64px; display: flex; flex-direction: column; gap: 18px; }
+.mast { background: var(--night); border: 1px solid var(--gilt); border-radius: 6px; padding: 30px 32px 28px; color: var(--cream); }
+.mast .tag { font-family: "Marcellus SC", "Marcellus", Georgia, serif; letter-spacing: .1em; color: var(--gilt); font-size: 15px; }
+h1 { font-family: "Metamorphous", "Marcellus", Georgia, serif; font-weight: 400; font-size: clamp(40px, 9vw, 68px); line-height: 1.05; margin: 6px 0 12px; color: var(--gold); text-wrap: balance; }
+.mast p { margin: 0; max-width: 54ch; font-size: 20px; line-height: 1.4; }
+.sheet { background: var(--paper); border: 2px solid var(--gilt); border-radius: 6px; padding: 8px 32px 14px; }
+.row { display: grid; grid-template-columns: 150px 1fr; gap: 6px 26px; padding: 22px 0; border-top: 1px solid var(--rule); }
+.row:first-child { border-top: 0; }
+h2 { font-family: "Marcellus SC", "Marcellus", Georgia, serif; font-weight: 400; font-size: 16px; letter-spacing: .1em; color: var(--muted); margin: 7px 0 0; }
+.row a.big { font-family: "Marcellus", Georgia, serif; font-size: 26px; line-height: 1.2; color: var(--accent); text-decoration: none; }
+.row a.big:hover, .row a.big:focus-visible { text-decoration: underline; }
+.row p { margin: 4px 0 0; max-width: 58ch; }
+.row a { color: var(--accent); }
+.more { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: 16px; }
+footer { color: #b9a587; font-size: 14px; line-height: 1.45; padding: 4px 6px; }
+footer p { margin: 0; max-width: 80ch; }
+@media (max-width: 620px) { .row { grid-template-columns: 1fr; } .sheet, .mast { padding-left: 20px; padding-right: 20px; } h2 { margin: 0; } }
+</style>
+</head>
+<body>
+
+
+<main>
+  <header class="mast">
+    <div class="tag">WoW: Forever</div>
+    <h1>Friend Zone</h1>
+    <p>Everything the guild has written down lives here: what happened in our raids, the logs behind it, notes on each boss, and how loot is handed out.</p>
+  </header>
+
+  <div class="sheet">
+    <section class="row">
+      <h2>Raid reports</h2>
+      <div>
+        <a class="big" href="barrow-deeps-death-ledger/">The Barrow Deeps death ledger</a>
+        <p>Four nights, 349 deaths and an award for each of you, read straight out of the combat log.</p>
+        <div class="more">
+          <a href="barrow-deeps-death-ledger/#sonya-acts">Sonya Darkhallow, what the logs say</a>
+          <a href="barrow-deeps-death-ledger/#replay">Replay of all nine Sonya attempts</a>
+          <a href="barrow-deeps-death-ledger/#snowballs">The snowball ledger</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Our logs</h2>
+      <div>
+        <!-- if viewer -->
+        <a class="big" href="viewer/">Log viewer</a>
+        <p>Open any of the four Barrow Deeps nights and look at your own damage, healing, gear and deaths, hit by hit. It runs in your browser and needs nothing installed.</p>
+        <div class="more">
+          <a href="https://github.com/ArriW/raid-reports/releases/tag/barrow-deeps-logs">Download the combat log files</a>
+        </div>
+        <!-- else -->
+        <a class="big" href="https://github.com/ArriW/raid-reports/releases/tag/barrow-deeps-logs">The combat log files</a>
+        <p>The four Barrow Deeps nights as ordinary combat log files, one download per night, so you can check any number in the report or look at your own play.</p>
+        <!-- end if -->
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Boss notes</h2>
+      <div>
+        <a class="big" href="raid-decks/">Raid decks</a>
+        <p>A short slide deck for every boss we have notes on, with where each part comes from. Use the arrow keys to move between slides.</p>
+        <div class="more">
+          <a href="raid-decks/onyxia.html">Onyxia</a>
+          <a href="raid-decks/hyjal-summit-bandalar.html">Hyjal Summit, from the first boss</a>
+          <a href="raid-decks/barrow-deeps-chillhowl.html">The Barrow Deeps, from the first boss</a>
+          <a href="raid-decks/barrow-deeps-sonya-darkhallow.html">Sonya Darkhallow</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Loot</h2>
+      <div>
+        <a class="big" href="loot-charter/">The loot charter</a>
+        <p>One page on how gear is handed out in our raids. Please read it before you join one.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>An unofficial guild site, not affiliated with or endorsed by Blizzard. World of Warcraft and Warcraft are trademarks or registered trademarks of Blizzard Entertainment, Inc., in the U.S. and/or other countries.</p>
+  </footer>
+</main>
+</body>
+</html>

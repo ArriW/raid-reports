@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<circle cx="100" cy="100" r="86" fill="none" stroke="#7c1712" stroke-width="20" stroke-linecap="round" stroke-dasharray="0 33.772"/>
+<circle cx="100" cy="100" r="88" fill="#7c1712"/>
+<circle cx="100" cy="100" r="88" fill="none" stroke="#5a0f0c" stroke-width="2"/>
+<circle cx="100" cy="100" r="70" fill="#8f1d16"/>
+<circle cx="100" cy="100" r="70" fill="none" stroke="#f1c14e" stroke-width="2.5"/>
+<circle cx="100" cy="100" r="63" fill="none" stroke="#f1c14e" stroke-width="1" opacity="0.6"/>
+<g fill="#f1c14e">
+<g transform="rotate(45 100 100)">
+<polygon points="100,38 104,48 104,122 96,122 96,48"/>
+<rect x="84" y="122" width="32" height="6" rx="2"/>
+<rect x="97" y="128" width="6" height="18"/>
+<circle cx="100" cy="150" r="5"/>
+</g>
+<g transform="rotate(-45 100 100)">
+<rect x="97" y="42" width="6" height="114" rx="2"/>
+<path d="M103 48 Q132 50 134 78 Q119 70 103 74 Z"/>
+<path d="M97 54 L83 61 L97 68 Z"/>
+</g>
+<polygon points="100,50 105,61 100,72 95,61"/>
+<polygon points="100,130 104,138 100,146 96,138"/>
+</g>
+</svg>
