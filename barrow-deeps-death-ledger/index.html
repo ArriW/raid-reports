@@ -378,6 +378,7 @@ footer .legal { font-size: 12px; line-height: 1.4; }
 
 
 
+
 <main>
 
 <header class="mast">
@@ -1003,20 +1004,20 @@ document.querySelectorAll(".entry p").forEach(p => {
    FZToon.draw(ctx, x, y, u, name, {dead, spin, flip, cls}) : (x, y) is where the dot used to be, u is the head's radius in pixels. */
 (function () {
   var TAU = Math.PI * 2, INK = '#150b0c';
-  var SKIN = { troll: '#5aa9cc', orc: '#74ab4c', undead: '#bcc7a8', tauren: '#93613f', elf: '#f2cfa6', plain: '#e4bc92' };
+  var SKIN = { troll: '#5aa9cc', orc: '#74ab4c', undead: '#bcc7a8', tauren: '#93613f', elf: '#f2cfa6', sky: '#bfe4f7', plain: '#e4bc92' };
   var CC = { Warrior: '#C69B6D', Druid: '#FF7C0A', Shaman: '#2E8BFF', Paladin: '#F48CBA', Rogue: '#FFF468', Mage: '#3FC7EB', Hunter: '#AAD372', Priest: '#FFFFFF', Warlock: '#8788EE' };
-  // race: from racials in the log (Berserking, Cannibalize, War Stomp, Blood Fury), or told to us by the raid. No racial seen means 'plain'.
+  // race: from racials in the log (Berserking, Cannibalize, War Stomp, Blood Fury; Skysight and Walk on Air for the sky elves). No racial seen means 'plain'.
   var WHO = {
     'Crunchzug Supreme': { c: 'Warrior', r: 'troll', k: 'shield' },
-    'Versatile Boyfriend': { c: 'Druid', k: 'bear' },
-    'Ith Hass': { c: 'Shaman', r: 'tauren', k: 'totem', n: 1 },
+    'Versatile Boyfriend': { c: 'Druid', r: 'sky', k: 'bear' },
+    'Ith Hass': { c: 'Shaman', r: 'tauren', k: 'totem', n: 1, heal: 1 },
     'Night Càp': { c: 'Paladin', r: 'undead', k: 'hammer', hat: 'nightcap' },
     'Jell David': { c: 'Priest', r: 'undead', k: 'halo' },
-    'Allina Hime': { c: 'Shaman', r: 'plain', k: 'totem', n: 3 },
-    'Show Them': { c: 'Rogue', r: 'elf', k: 'daggers' },
+    'Allina Hime': { c: 'Shaman', r: 'sky', k: 'totem', n: 3 },
+    'Show Them': { c: 'Rogue', r: 'sky', k: 'daggers' },
     'Gorlanda Johnson': { c: 'Mage', r: 'undead', k: 'hat' },
     'Calvao Bueno': { c: 'Rogue', r: 'troll', k: 'daggers' },
-    'Goose Towhe': { c: 'Druid', k: 'moonkin' },
+    'Goose Towhe': { c: 'Druid', r: 'sky', k: 'moonkin' },
     'Pekkle Tuggs': { c: 'Hunter', r: 'orc', k: 'dual' },
     'Bubbles Blessing': { c: 'Paladin', r: 'plain', k: 'hammer', bubble: 1 },
     'Whet Boosee': { c: 'Shaman', r: 'orc', k: 'totem', n: 1 },
@@ -1029,7 +1030,7 @@ document.querySelectorAll(".entry p").forEach(p => {
   function draw(c, x, y, u, name, o) {
     o = o || {};
     var w = WHO[name] || { c: o.cls || 'Warrior', r: 'plain', k: GEAR[o.cls] || 'shield' };
-    var col = CC[w.c] || '#ccc', skin = SKIN[w.r] || SKIN.plain, lw = Math.max(1.1, u * 0.17), dead = !!o.dead;
+    var col = CC[w.c] || '#ccc', skin = SKIN[w.r] || SKIN.plain, lw = Math.max(1.1, u * 0.17), dead = !!o.dead, sky = w.r === 'sky', elf = sky || w.r === 'elf', glow = sky ? '#8ff4ff' : '#7dff5e', fur = sky ? '#8fd0f0' : col;
     function fs(fill, width) { c.fillStyle = fill; c.fill(); c.lineWidth = width || lw; c.strokeStyle = INK; c.stroke(); }
     function circ(cx, cy, r, fill, width) { c.beginPath(); c.arc(cx * u, cy * u, r * u, 0, TAU); fs(fill, width); }
     function poly(p, fill, width) { c.beginPath(); for (var i = 0; i < p.length; i += 2) c[i ? 'lineTo' : 'moveTo'](p[i] * u, p[i + 1] * u); c.closePath(); fs(fill, width); }
@@ -1043,18 +1044,19 @@ document.querySelectorAll(".entry p").forEach(p => {
     if (dead) { c.rotate(Math.PI / 2); c.globalAlpha *= 0.85; }
     if (o.flip) c.scale(-1, 1);
 
-    if (w.k === 'bear') {           // a bear: the whole character is the form
+    if (sky && !dead && !o.spin) { [[-0.75, 1.34, 0.38], [0.75, 1.34, 0.38], [0, 1.26, 0.48]].forEach(function (q) { circ(q[0], q[1], q[2], '#f4fbff', lw * 0.7); }); c.fillStyle = '#f4fbff'; c.fillRect(-0.75 * u, 1.2 * u, 1.5 * u, 0.4 * u); }
+    if (w.k === 'bear') {           // a bear: the whole character is the form; a sky elf's fur is sky blue, with the class colour on paws and ears
       circ(-0.95, 0.55, 0.42, col); circ(0.95, 0.55, 0.42, col);            // paws
-      c.beginPath(); c.ellipse(0, 0.45 * u, 1.15 * u, 0.85 * u, 0, 0, TAU); fs(col);  // body
-      circ(-0.68, -1.08, 0.34, col); circ(0.68, -1.08, 0.34, col);          // ears
-      circ(0, -0.5, 0.92, col);                                             // head
-      c.beginPath(); c.ellipse(0, -0.22 * u, 0.46 * u, 0.36 * u, 0, 0, TAU); fs('#ffd9ae', lw * 0.8);   // muzzle
+      c.beginPath(); c.ellipse(0, 0.45 * u, 1.15 * u, 0.85 * u, 0, 0, TAU); fs(fur);  // body
+      circ(-0.68, -1.08, 0.34, fur); circ(0.68, -1.08, 0.34, fur); if (sky) { circ(-0.68, -1.08, 0.15, col, 0.05); circ(0.68, -1.08, 0.15, col, 0.05); }          // ears
+      circ(0, -0.5, 0.92, fur);                                             // head
+      c.beginPath(); c.ellipse(0, -0.22 * u, 0.46 * u, 0.36 * u, 0, 0, TAU); fs(sky ? '#ffffff' : '#ffd9ae', lw * 0.8);   // muzzle
       circ(0, -0.36, 0.14, INK, 0.1); eyes(0.36, -0.68, 0.12);
     } else if (w.k === 'moonkin') { // an owl-bear with antlers and a beak
       line([-0.45, -1.2, -0.75, -1.85, -1.1, -1.7], '#c9ae78', 0.2); line([-0.75, -1.85, -0.6, -2.2], '#c9ae78', 0.2);
       line([0.45, -1.2, 0.75, -1.85, 1.1, -1.7], '#c9ae78', 0.2); line([0.75, -1.85, 0.6, -2.2], '#c9ae78', 0.2);
-      c.beginPath(); c.ellipse(0, 0.2 * u, 1.08 * u, 1.12 * u, 0, 0, TAU); fs(col);
-      c.beginPath(); c.ellipse(0, 0.5 * u, 0.62 * u, 0.6 * u, 0, 0, TAU); fs('#ffe2bd', lw * 0.7);       // belly feathers
+      c.beginPath(); c.ellipse(0, 0.2 * u, 1.08 * u, 1.12 * u, 0, 0, TAU); fs(fur);
+      c.beginPath(); c.ellipse(0, 0.5 * u, 0.62 * u, 0.6 * u, 0, 0, TAU); fs(sky ? '#ffffff' : '#ffe2bd', lw * 0.7);       // belly feathers
       poly([-1.02, 0.0, -1.5, 0.75, -0.9, 0.7], col); poly([1.02, 0.0, 1.5, 0.75, 0.9, 0.7], col);         // wings
       if (dead) eyes(0.42, -0.42, 0.16); else { circ(-0.42, -0.42, 0.3, '#fff', lw * 0.7); circ(0.42, -0.42, 0.3, '#fff', lw * 0.7); eyes(0.42, -0.42, 0.13); }
       poly([-0.2, -0.2, 0.2, -0.2, 0, 0.2], '#f1c14e', lw * 0.8);                                         // beak
@@ -1074,13 +1076,13 @@ document.querySelectorAll(".entry p").forEach(p => {
       // ears and horns go behind the head
       if (w.r === 'troll') { poly([-0.7, -0.75, -1.55, -1.0, -0.78, -0.3], skin, lw * 0.8); poly([0.7, -0.75, 1.55, -1.0, 0.78, -0.3], skin, lw * 0.8); }
       if (w.r === 'orc') { poly([-0.72, -0.8, -1.15, -1.05, -0.8, -0.4], skin, lw * 0.8); poly([0.72, -0.8, 1.15, -1.05, 0.8, -0.4], skin, lw * 0.8); }
-      if (w.r === 'elf') { poly([-0.66, -0.8, -1.95, -1.75, -0.84, -0.22], skin, lw * 0.8); poly([0.66, -0.8, 1.95, -1.75, 0.84, -0.22], skin, lw * 0.8); }
+      if (elf) { poly([-0.66, -0.8, -1.95, -1.75, -0.84, -0.22], skin, lw * 0.8); poly([0.66, -0.8, 1.95, -1.75, 0.84, -0.22], skin, lw * 0.8); }
       if (w.r === 'tauren') {
         c.lineCap = 'round'; [-1, 1].forEach(function (s) { c.beginPath(); c.moveTo(s * 0.7 * u, -0.95 * u); c.quadraticCurveTo(s * 1.45 * u, -1.0 * u, s * 1.25 * u, -1.75 * u); c.lineWidth = 0.34 * u; c.strokeStyle = INK; c.stroke(); c.lineWidth = 0.2 * u; c.strokeStyle = '#efe6d2'; c.stroke(); });
       }
       if (w.r === 'troll' && w.k !== 'hat') poly([-0.3, -1.25, -0.2, -2.0, 0, -1.45, 0.12, -2.15, 0.3, -1.4, 0.5, -1.8, 0.42, -1.1], '#e0522a', lw * 0.8);   // mohawk
       circ(0, -0.55, 0.86, skin);                                                                         // head
-      if (w.r === 'elf') poly([-0.9, -0.72, -0.84, -1.3, -0.3, -1.62, 0.45, -1.56, 0.92, -1.08, 0.9, -0.72, 0.5, -1.12, -0.1, -1.0, -0.5, -1.14], '#f3d36b', lw * 0.8);   // swept blond hair
+      if (elf) poly([-0.9, -0.72, -0.84, -1.3, -0.3, -1.62, 0.45, -1.56, 0.92, -1.08, 0.9, -0.72, 0.5, -1.12, -0.1, -1.0, -0.5, -1.14], sky ? '#f6f9ff' : '#f3d36b', lw * 0.8);   // swept hair: blond, or silver on a sky elf
       // faces
       if (w.r === 'undead') {
         if (dead) eyes(0.32, -0.62, 0.15); else { circ(-0.32, -0.62, 0.23, '#22180f', 0.1); circ(0.32, -0.62, 0.23, '#22180f', 0.1); c.fillStyle = '#f6e04a'; [-0.32, 0.32].forEach(function (v) { c.beginPath(); c.arc(v * u, -0.62 * u, 0.1 * u, 0, TAU); c.fill(); }); }
@@ -1094,13 +1096,21 @@ document.querySelectorAll(".entry p").forEach(p => {
         eyes(0.32, -0.66, 0.13);
         if (w.r === 'troll') { [-1, 1].forEach(function (s) { c.beginPath(); c.moveTo(s * 0.2 * u, -0.12 * u); c.quadraticCurveTo(s * 0.62 * u, -0.1 * u, s * 0.72 * u, -0.95 * u); c.quadraticCurveTo(s * 0.4 * u, -0.4 * u, s * 0.2 * u, -0.12 * u); fs('#fffaf0', lw * 0.7); }); }
         else if (w.r === 'orc') { line([-0.5, -0.9, -0.14, -0.8], INK, 0.11); line([0.5, -0.9, 0.14, -0.8], INK, 0.11); poly([-0.36, -0.12, -0.26, -0.46, -0.14, -0.12], '#fffaf0', lw * 0.6); poly([0.36, -0.12, 0.26, -0.46, 0.14, -0.12], '#fffaf0', lw * 0.6); line([-0.36, -0.12, 0.36, -0.12], INK, 0.08); }
-        else if (w.r === 'elf') { line([-0.16, -0.2, 0.2, -0.3], INK, 0.09); }   // a smirk
+        else if (elf) { line([-0.16, -0.2, 0.2, -0.3], INK, 0.09); }   // a smirk
         else { c.beginPath(); c.arc(0, -0.34 * u, 0.2 * u, 0.25, Math.PI - 0.25); c.lineWidth = 0.09 * u; c.strokeStyle = INK; c.stroke(); }
       }
       // what the class wears and carries
+      if (w.k === 'totem') {   // a wolf pelt for a hood, and lightning in hand (water for the healer)
+        poly([-0.75, -1.2, -0.72, -1.98, -0.28, -1.48], '#8d8f98', lw * 0.8); poly([0.75, -1.2, 0.72, -1.98, 0.28, -1.48], '#8d8f98', lw * 0.8);
+        poly([-0.93, -0.76, -0.88, -1.2, -0.5, -1.5, 0, -1.58, 0.5, -1.5, 0.88, -1.2, 0.93, -0.76, 0.5, -1.04, 0.14, -0.9, 0, -0.74, -0.14, -0.9, -0.5, -1.04], '#8d8f98', lw * 0.8);
+        c.fillStyle = INK; c.beginPath(); c.arc(0, -0.82 * u, 0.11 * u, 0, TAU); c.fill();
+        c.fillStyle = '#ffe14a'; [-0.34, 0.34].forEach(function (v) { c.beginPath(); c.arc(v * u, -1.24 * u, 0.09 * u, 0, TAU); c.fill(); });
+        if (w.heal) { poly([0.9, -0.42, 1.2, 0.18, 0.9, 0.5, 0.6, 0.18], '#58c8ff', lw * 0.7); }
+        else poly([0.66, 0.58, 1.34, -0.5, 0.98, -0.5, 1.62, -1.8, 0.4, -0.08, 0.9, -0.08], '#ffe14a', lw * 0.5);
+      }
       if (w.k === 'daggers') {
         poly([-0.92, -0.84, 0.92, -0.84, 0.88, -0.48, -0.88, -0.48], '#a8261a', lw * 0.7);                // mask
-        if (!dead) { c.fillStyle = w.r === 'elf' ? '#7dff5e' : '#fff'; [-0.32, 0.32].forEach(function (v) { c.beginPath(); c.arc(v * u, -0.66 * u, 0.15 * u, 0, TAU); c.fill(); }); if (w.r !== 'elf') eyes(0.32, -0.66, 0.08); } else eyes(0.32, -0.66, 0.13);
+        if (!dead) { c.fillStyle = elf ? glow : '#fff'; [-0.32, 0.32].forEach(function (v) { c.beginPath(); c.arc(v * u, -0.66 * u, 0.15 * u, 0, TAU); c.fill(); }); if (!elf) eyes(0.32, -0.66, 0.08); } else eyes(0.32, -0.66, 0.13);
         poly([-0.86, 0.5, -1.25, -0.25, -0.98, 0.42], '#dfe3e6', lw * 0.6); poly([0.86, 0.5, 1.25, -0.25, 0.98, 0.42], '#dfe3e6', lw * 0.6);
       }
       if (w.k === 'hat') {
@@ -1121,7 +1131,7 @@ document.querySelectorAll(".entry p").forEach(p => {
         poly([0.6, 0.45, 0.86, -0.35, 1.0, 0.1, 1.2, -0.15, 1.14, 0.5], '#74e04a', lw * 0.6);               // fel flame
       }
       if (w.k === 'dual') [-1, 1].forEach(function (s) { poly([s * 0.74, 0.42, s * 1.0, -0.55, s * 1.14, 0.0, s * 1.42, -0.42, s * 1.46, 0.14, s * 1.8, -0.08, s * 1.2, 0.74], '#dfe3e6', lw * 0.6); });   // a claw in each hand
-      if (w.r === 'elf') { line([-0.2, -0.92, -1.3, -1.3], INK, 0.1); line([0.2, -0.92, 1.3, -1.3], INK, 0.1); if (w.k !== 'daggers' && !dead) { c.fillStyle = '#7dff5e'; [-0.32, 0.32].forEach(function (v) { c.beginPath(); c.arc(v * u, -0.66 * u, 0.1 * u, 0, TAU); c.fill(); }); } }   // long eyebrows, green eyes
+      if (elf) { line([-0.2, -0.92, -1.3, -1.3], INK, 0.1); line([0.2, -0.92, 1.3, -1.3], INK, 0.1); if (w.k !== 'daggers' && !dead) { c.fillStyle = glow; [-0.32, 0.32].forEach(function (v) { c.beginPath(); c.arc(v * u, -0.66 * u, 0.1 * u, 0, TAU); c.fill(); }); } }   // long eyebrows, green eyes
       if (w.k === 'bow' || w.k === 'dual' || w.k === 'spear') poly([-0.95, -1.0, 0.95, -1.0, 0.5, -1.45, -0.1, -1.55, -0.7, -1.3], '#4f7a2c');   // hunter's cap
       if (w.k === 'bow' || w.k === 'dual' || w.k === 'spear') poly([0.35, -1.4, 0.95, -2.2, 0.72, -1.3], '#e0522a', lw * 0.6);                   // feather
       if (w.bubble && !dead) { c.beginPath(); c.arc(0, -0.05 * u, 1.75 * u, 0, TAU); c.fillStyle = 'rgba(255,236,150,.22)'; c.fill(); c.lineWidth = 0.1 * u; c.strokeStyle = 'rgba(255,236,150,.9)'; c.stroke(); }
