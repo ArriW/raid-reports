@@ -91,7 +91,8 @@ def charter():
         os.makedirs(os.path.dirname(os.path.join(dst, rel)), exist_ok=True)
         shutil.copyfile(os.path.join(src, rel), os.path.join(dst, rel))
 
-HAS_VIEWER = os.path.exists(os.path.join(SITE, "viewer", "index.html"))
+# Set FZ_NO_VIEWER=1 to leave the log viewer out of the bar and the front page while it is not on the site yet.
+HAS_VIEWER = os.path.exists(os.path.join(SITE, "viewer", "index.html")) and not os.environ.get("FZ_NO_VIEWER")
 
 def home():
     """The front page comes from tools/home.html; the log viewer is listed once it has been built."""
